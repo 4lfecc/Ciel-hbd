@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ciel — A Garden of Wishes</title>
+<style>
+  :root {
+    --paper: #fffefa;
+    --ink: #655b57;
+    --muted: #9b9089;
+    --rose: #d9c8c2;
+    --line: rgba(173, 155, 146, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 20% 12%, rgba(255,255,255,.98), transparent 45%),
+      radial-gradient(ellipse at 85% 75%, rgba(238,231,226,.34), transparent 42%),
+      linear-gradient(135deg, #fffefa, #f9f7f3 55%, #fff);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+  }
+  #dust { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .72; }
+  .dust {
+    position: absolute; border-radius: 50%; background: white;
+    box-shadow: 0 0 7px 2px rgba(255,255,255,.95), 0 0 13px rgba(198,185,177,.22);
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translate3d(0, 105vh, 0); opacity: 0; }
+    12% { opacity: .9; }
+    85% { opacity: .65; }
+    to { transform: translate3d(35px, -10vh, 0); opacity: 0; }
+  }
+  .wrap { width: min(900px, 100% - 38px); margin: auto; }
+  .hero {
+    min-height: 100svh; display: grid; place-items: center; text-align: center;
+    padding: 70px 20px; position: relative;
+  }
+  .hero-inner { max-width: 650px; animation: appear 1.6s ease both; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .32em; font: 10px Arial, sans-serif;
+    color: #a89a91; margin-bottom: 26px;
+  }
+  h1 { font-weight: 400; font-size: clamp(48px, 10vw, 88px); line-height: .98; margin: 0; color: #75665f; }
+  .subtitle { font-style: italic; color: #9e8e86; font-size: clamp(15px, 2.8vw, 19px); margin: 24px 0 38px; }
+  .rose-mark { color: #cdbbb4; font-size: 30px; letter-spacing: .4em; margin: 25px 0; }
+  .open {
+    border: 1px solid #d9cbc4; background: rgba(255,255,255,.58); color: #887970;
+    padding: 14px 25px; border-radius: 40px; letter-spacing: .16em;
+    text-transform: uppercase; font: 10px Arial, sans-serif; cursor: pointer;
+    transition: .3s ease;
+  }
+  .open:hover { background: #f4eeea; transform: translateY(-2px); }
+  .side-flower { position: absolute; color: #e1d5cf; font-size: 40px; opacity: .7; }
+  .one { top: 13%; left: 8%; transform: rotate(-25deg); }
+  .two { right: 9%; bottom: 14%; transform: rotate(25deg); }
+  main { padding: 30px 0 90px; }
+  .letter {
+    position: relative; max-width: 760px; margin: 0 auto 28px; padding: clamp(28px, 7vw, 64px);
+    background: rgba(255,255,255,.66); border: 1px solid rgba(218,205,197,.55);
+    box-shadow: 0 18px 60px rgba(120,102,91,.055);
+  }
+  .letter:before { content: "✿"; position: absolute; top: 18px; right: 23px; color: #ddcec7; font-size: 22px; }
+  .chapter { color: #b09c92; text-transform: uppercase; letter-spacing: .23em; font: 10px Arial, sans-serif; }
+  h2 { color: #796a63; font-size: clamp(25px, 5vw, 36px); font-weight: 400; line-height: 1.2; margin: 14px 0 25px; }
+  p { font-size: clamp(15px, 2.2vw, 17px); line-height: 2; color: #756b66; margin: 0 0 18px; }
+  .closing { text-align: center; padding: 70px 20px 40px; }
+  .closing h2 { font-style: italic; }
+  .signature { font-style: italic; color: #a08e85; margin-top: 28px; }
+  .footer { text-align: center; padding: 25px; font: 9px Arial,sans-serif; letter-spacing: .2em; color: #b5a8a1; }
+  .hidden { display: none; }
+  .show { animation: appear 1.2s ease both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div id="dust" aria-hidden="true"></div>
+<section class="hero">
+  <span class="side-flower one">❀</span><span class="side-flower two">✿</span>
+  <div class="hero-inner">
+    <div class="eyebrow">a little letter, written for you</div>
+    <h1>For Ciel</h1>
+    <div class="rose-mark">❀ · ✧ · ❀</div>
+    <div class="subtitle">A Garden of Wishes</div>
+    <p style="max-width:470px;margin:0 auto 32px;font-size:16px">
+      Some people deserve more than a simple birthday wish.<br>
+      They deserve an entire garden of words.
+    </p>
+    <button class="open" onclick="openLetter()">Open your letter</button>
+  </div>
+</section>
+
+<main id="letter" class="wrap hidden">
+  <article class="letter">
+    <div class="chapter">I · The beginning</div>
+    <h2>The Day the World Welcomed You</h2>
+    <p>There is something quietly lovely about birthdays. They remind us that, on one particular day, the world became a little different because a new person arrived in it. And today, that person is you, Ciel.</p>
+    <p>I hope you know that your existence is worth celebrating, not only because it is your birthday, but simply because you are here. Another year has found its way to you, bringing new pages, new memories, and countless little moments that have yet to become part of your story.</p>
+    <p>So today, I hope you allow yourself to be celebrated. Let the kind words reach you. Let the happiness stay a little longer. You deserve to feel special without having to do anything to earn it.</p>
+  </article>
+
+  <article class="letter">
+    <div class="chapter">II · A little reminder</div>
+    <h2>A Person Worth Celebrating</h2>
+    <p>People are made of so many things that cannot always be seen at first glance: the thoughts they keep to themselves, the kindness they offer without announcing it, the laughter they leave behind, and the small ways they make an ordinary day feel less ordinary.</p>
+    <p>I hope you never underestimate the good you bring into the lives around you. You do not have to be extraordinary every day. You do not have to have everything figured out, or always know what to say, or make every moment perfect. Being yourself is already something worth appreciating.</p>
+    <p>May you always find people who see you with gentleness, listen when you speak, and remind you that you matter even on the days when you forget.</p>
+  </article>
+
+  <article class="letter">
+    <div class="chapter">III · My wishes for you</div>
+    <h2>Things I Hope Life Gives You</h2>
+    <p>I hope life is gentle with you, Ciel. I hope it brings you mornings that feel peaceful, afternoons filled with laughter, and evenings where you can finally rest without carrying the weight of everything at once.</p>
+    <p>I hope the things you quietly wish for find their way to you. May the opportunities you have been waiting for arrive at the right time. May the paths ahead lead you somewhere you are happy to be. And when things do not go according to plan, I hope you have the courage to begin again without being unkind to yourself.</p>
+    <p>Most of all, I wish you a happiness that does not depend on everything being perfect. The kind that can be found in little things: a familiar song, a good conversation, a warm drink, a beautiful sky, or simply knowing that tomorrow is another chance.</p>
+  </article>
+
+  <article class="letter">
+    <div class="chapter">IV · Every season</div>
+    <h2>For Every Version of You</h2>
+    <p>As another year begins, you will keep changing. You will discover new things, outgrow old ones, make decisions, change your mind, and meet versions of yourself you have not known before. I hope you welcome each one with patience.</p>
+    <p>Please remember that you are allowed to take your time. You are allowed to rest, to learn slowly, to make mistakes, and to choose a different direction when the old one no longer feels right. Growing does not mean you must have every answer. Sometimes it simply means continuing, one small step at a time.</p>
+    <p>May you become someone you are proud of, while never forgetting to be kind to the person you are today.</p>
+  </article>
+
+  <article class="letter">
+    <div class="chapter">V · A garden for you</div>
+    <h2>If I Could Give You a Garden</h2>
+    <p>If I could gather every good wish and turn it into flowers, I think I would give you a garden full of white roses. Not because they are perfect, but because there is something beautiful about their quiet elegance. They do not need bright colours to be noticed; they simply bloom in their own way.</p>
+    <p>I would leave one rose for every peaceful day I hope you get, another for every dream that comes true, and countless more for the moments when you need a reminder that beautiful things can still find you.</p>
+    <p>And if the seasons ever become difficult, I hope you remember that a garden is not less beautiful because it has rainy days. There is still room for new flowers. There is still time for you to bloom.</p>
+  </article>
+
+  <article class="letter">
+    <div class="chapter">VI · Until next year</div>
+    <h2>Another Chapter, Just for You</h2>
+    <p>And now, here is to another chapter of your life. I hope it is filled with stories you will love remembering, people who make you feel at home, and little surprises that remind you how lovely life can be.</p>
+    <p>Thank you for being you, Ciel. I hope this birthday brings you even a fraction of the warmth and happiness that I wish for you. May you always have reasons to smile, places where you feel safe to be yourself, and dreams that make you excited for what comes next.</p>
+    <p>Happy birthday. May the year ahead be soft with you, and may it bring you more beautiful things than you thought to ask for.</p>
+  </article>
+
+  <section class="closing">
+    <div class="rose-mark">❀</div>
+    <h2>For you, Ciel.</h2>
+    <p style="max-width:500px;margin:auto">May life always find gentle ways to be kind to you.<br>And may you never run out of reasons to bloom.</p>
+    <div class="signature">With warmest wishes, ♡</div>
+    <div class="rose-mark">✧ · ❀ · ✧</div>
+  </section>
+</main>
+<div class="footer">MADE WITH CARE · JUST FOR CIEL</div>
+
+<script>
+  const dust = document.getElementById('dust');
+  for (let i = 0; i < 48; i++) {
+    const particle = document.createElement('i');
+    particle.className = 'dust';
+    const size = Math.random() * 3 + 1;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = (Math.random() * 18 + 13) + 's';
+    particle.style.animationDelay = (-Math.random() * 28) + 's';
+    dust.appendChild(particle);
+  }
+  function openLetter() {
+    const letter = document.getElementById('letter');
+    letter.classList.remove('hidden');
+    letter.classList.add('show');
+    setTimeout(() => letter.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+</script>
+</body>
+</html>
